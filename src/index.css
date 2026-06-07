@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  /* ============================================================
+     BRAND ACCENT — single source of truth.
+     Change these two lines to re-theme the whole site instantly.
+       --color-accent      : the brand color (glows, buttons, bars, cards)
+       --color-accent-ink  : text/icons that sit ON TOP of accent backgrounds
+                             (use white for dark accents, near-black for light)
+
+     Presets — copy one pair:
+       Red (default):  --color-accent: #ff2a2a;  --color-accent-ink: #ffffff;
+       Electric blue:  --color-accent: #2a6bff;  --color-accent-ink: #ffffff;
+       Cyan (neon):    --color-accent: #00d4ff;  --color-accent-ink: #04141a;
+       Acid lime:      --color-accent: #c6ff00;  --color-accent-ink: #0a0a0a;
+       Hot magenta:    --color-accent: #ff2a8d;  --color-accent-ink: #ffffff;
+     ============================================================ */
+  --color-accent: #00d4ff;
+  --color-accent-ink: #04141a;
+
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+  color: #fff;
+}
+
+/* ===== Marquee ===== */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee var(--marquee-duration, 22s) linear infinite;
+}
+.marquee-paused:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* ===== Animated film grain overlay ===== */
+@keyframes grainShift {
+  0%   { transform: translate(0, 0); }
+  10%  { transform: translate(-5%, -5%); }
+  20%  { transform: translate(-10%, 5%); }
+  30%  { transform: translate(5%, -10%); }
+  40%  { transform: translate(-5%, 12%); }
+  50%  { transform: translate(-12%, 5%); }
+  60%  { transform: translate(8%, 0); }
+  70%  { transform: translate(0, 10%); }
+  80%  { transform: translate(-8%, -8%); }
+  90%  { transform: translate(10%, 5%); }
+  100% { transform: translate(0, 0); }
+}
+.grain-overlay {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grainShift 0.6s steps(2) infinite;
+}
+
+/* ===== Custom cursor (desktop pointer devices only) ===== */
+@media (hover: hover) and (pointer: fine) {
+  .has-custom-cursor,
+  .has-custom-cursor a,
+  .has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+/* ===== Respect reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  .grain-overlay,
+  .animate-marquee {
+    animation: none !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+[data-aos="drop-bounce"] {
+  opacity: 0;
+}
+[data-aos="drop-bounce"].aos-animate {
+  animation: dropBounce 1.2s cubic-bezier(0.28, 0.84, 0.42, 1) forwards;
+}
+
+@keyframes dropBounce {
+  0% { transform: translateY(-300px); opacity: 0; }
+  50% { transform: translateY(0); opacity: 1; }
+  65% { transform: translateY(-40px); opacity: 1; }
+  80% { transform: translateY(0); opacity: 1; }
+  90% { transform: translateY(-15px); opacity: 1; }
+  100% { transform: translateY(0); opacity: 1; }
+}
